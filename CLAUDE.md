@@ -39,8 +39,11 @@ Run the cheapest step that covers the change; escalate only as needed.
 6. `npm run verify` for the offline CI gate; `npm run test:integration` is the
    separate isolated PostgreSQL gate described in `docs/database-testing.md`.
 7. `npm run test:e2e` for a change to the signup, contact or post-editor flow
-   (a separate CI job). In a cloud session Chromium is preinstalled; elsewhere
-   run `npx playwright install chromium` once.
+   (a separate CI job). In a cloud session Chromium is preinstalled, but it may
+   be built for an older Playwright than `package.json` pins ("Executable
+   doesn't exist"); then run
+   `PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:e2e`.
+   Elsewhere run `npx playwright install chromium` once.
 
 Documentation-only changes need none of these. `api/` handlers do not run as
 a server locally. The handler harness in `tests/helpers.mjs` runs them in-process
