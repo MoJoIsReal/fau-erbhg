@@ -6,6 +6,12 @@ import { defineConfig, devices } from "@playwright/test";
 // locally (AGENTS.md). Build first — `npm run test:e2e` does both.
 const PORT = 4173;
 
+// A browser already on the machine, used when the one this Playwright release
+// expects is not installed — a cloud session ships a Chromium built for an
+// older release and cannot download another. CI installs its own and leaves
+// this unset.
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined;
+
 export default defineConfig({
   testDir: "tests/e2e",
   testMatch: "*.spec.mjs",
@@ -19,7 +25,10 @@ export default defineConfig({
     timezoneId: "Europe/Oslo",
     trace: "off",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [{
+    name: "chromium",
+    use: { ...devices["Desktop Chrome"], launchOptions: { executablePath } },
+  }],
   webServer: {
     command: `npx vite preview --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
