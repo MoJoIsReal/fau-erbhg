@@ -92,7 +92,7 @@
   },
   "overrides": {
     "esbuild": "0.28.2",
-    "postcss-selector-parser": "^7.1.6",
+    "postcss-selector-parser": "^7.2.1",
     "sanitize-html": {
       "htmlparser2": "^10.1.0"
     }
